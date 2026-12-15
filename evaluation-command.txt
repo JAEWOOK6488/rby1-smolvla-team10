@@ -1,21 +1,26 @@
-# 평가 환경에서 lightwheel_rby1_transfer 경로를 지정하고 실습 가상환경을 활성화합니다.
-# 필요하면 RBY1_ENV_FILE에 기존 환경 초기화 스크립트 경로를 지정합니다.
+# RB-Y1 SmolVLA 10조 | 최종 모델 평가
+# 12주차 실습 Python 환경을 활성화합니다. 재학습은 필요하지 않습니다.
+# 아래 두 경로를 평가 PC의 실제 절대 경로로 바꿉니다.
 export RBY1_REPO="/실제/경로/lightwheel_rby1_transfer"
+export RBY1_TA_SEEDS="/실제/경로/조교_평가_시드"
+# RBY1_TA_SEEDS에는 {"seeds": [...]} 형식의 T1.json~T10.json이 있어야 합니다.
+# 환경 초기화 스크립트를 쓰는 경우 RBY1_ENV_FILE로 그 경로를 지정할 수 있습니다.
 
+# 최초 1회. 이미 다운로드했다면 제출 저장소 폴더로 이동합니다.
 git lfs install
 git clone https://github.com/JAEWOOK6488/rby1-smolvla-team10.git
 cd rby1-smolvla-team10
-git lfs pull
-sha256sum -c weights_sha256.txt
 
-# 조교 평가. 조교가 제공한 T1.json~T10.json 시드 파일이 있는 실제 폴더를 지정합니다.
-bash eval_smolvla.sh --task all --policy-path ./pretrained_model --output ./eval_ta --episodes 50 --seeds-dir "/실제/경로/조교_평가_시드"
+# 미공개 시드 평가. 가중치 체크섬을 확인한 뒤 실행합니다.
+git lfs pull &&
+sha256sum -c weights_sha256.txt &&
+bash eval_smolvla.sh --task all --policy-path ./pretrained_model \
+  --output ./eval_ta --episodes 50 --seeds-dir "$RBY1_TA_SEEDS"
 
-# 공개 시드 검증용
-bash eval_smolvla.sh --task all --policy-path ./pretrained_model --output ./eval_public --episodes 50
+# 과업별 재계획 간격과 동작 보정은 evaluation_profiles.json에서 자동 적용합니다.
+# 결과 파일은 ./eval_ta/T1~T10/summary.json에 저장됩니다.
+# 처음부터 다시 평가할 경우 --output에 새 폴더를 지정합니다.
+# 실행 전에 과업별 명령만 보려면 평가 명령 끝에 --dry-run을 추가합니다.
 
-# 추론 설정은 같은 저장소의 evaluation_profiles.json에서 과업별로 자동 적용합니다.
-# --n-action-steps 15는 T1, T2, T3, T8, T9, T10에 적용합니다.
-# --n-action-steps 50은 T4, T5, T6, T7에 적용합니다.
-# Noise16과 과업별 동작 보정은 평가 코드와 설정 파일에서 적용합니다.
-# 끝에 --dry-run을 추가하면 시뮬레이터를 시작하기 전에 개별 실행 명령을 확인할 수 있습니다.
+# 공개 시드 재현이 필요한 경우에만 아래 별도 명령을 사용합니다.
+# bash eval_smolvla.sh --task all --policy-path ./pretrained_model --output ./eval_public --episodes 50
