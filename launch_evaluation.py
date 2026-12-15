@@ -24,7 +24,10 @@ parser.add_argument("--dry-run", action="store_true")
 args = parser.parse_args()
 if not (repo / "run_python.sh").is_file():
     parser.error("Set RBY1_REPO to the Week 12 lightwheel_rby1_transfer checkout")
-if (repo / "vla_lab/eval_horizons.json").read_bytes() != (root / "configs/eval_horizons.json").read_bytes():
+horizons_path = repo / "vla_lab/eval_horizons.json"
+if not horizons_path.is_file() or json.loads(horizons_path.read_text()) != json.loads(
+    (root / "configs/eval_horizons.json").read_text()
+):
     parser.error("The checkout's eval_horizons.json differs from the recorded evaluation settings")
 if not all((args.policy_path / item).is_file() for item in ("config.json", "model.safetensors")):
     parser.error(f"Pretrained model files are missing in {args.policy_path}")
