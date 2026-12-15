@@ -1,0 +1,5 @@
+{
+  "task": "T5",
+  "source": "T05.usd microjoint anchor in the configured robot base frame",
+  "hinge_xy_m": [0.7050084676179915, -0.09498972105991936]
+}

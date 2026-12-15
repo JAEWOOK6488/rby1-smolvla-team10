@@ -1,0 +1,133 @@
+{
+  "tasks": {
+    "T1": {
+      "evaluator": "code/t1/eval.py",
+      "options": [
+        "--n-action-steps",
+        "15",
+        "--camera-profile",
+        "code/calibration/T1.json",
+        "--first-close-reach"
+      ]
+    },
+    "T2": {
+      "evaluator": "code/archived/archived_eval.py",
+      "options": [
+        "--n-action-steps",
+        "15",
+        "--no-video"
+      ]
+    },
+    "T3": {
+      "evaluator": "code/t3/eval.py",
+      "options": [
+        "--n-action-steps",
+        "15",
+        "--no-video",
+        "--resume-no-video",
+        "--explicit-chunk-reference",
+        "--camera-xy-limit-m",
+        ".03",
+        "--closure-outward-limit",
+        "--early-xy-approach",
+        "--camera-xy-calibration",
+        "code/calibration/T3.json",
+        "--noise-samples",
+        "16"
+      ]
+    },
+    "T4": {
+      "evaluator": "code/core/eval_smolvla.py",
+      "options": [
+        "--n-action-steps",
+        "50",
+        "--drawer-release-tail-m",
+        ".03",
+        "--no-video",
+        "--resume-no-video"
+      ]
+    },
+    "T5": {
+      "evaluator": "code/t5/eval.py",
+      "options": [
+        "--n-action-steps",
+        "50",
+        "--no-video",
+        "--resume-no-video",
+        "--explicit-chunk-reference",
+        "--t5-final-push-m",
+        ".02",
+        "--door-profile",
+        "code/calibration/T5_door.json",
+        "--hinge-profile",
+        "code/calibration/T5_hinge.json",
+        "--tangent-push"
+      ]
+    },
+    "T6": {
+      "evaluator": "code/core/eval_smolvla.py",
+      "options": [
+        "--n-action-steps",
+        "50",
+        "--no-video",
+        "--resume-no-video",
+        "--t6-stove-release-hold"
+      ]
+    },
+    "T7": {
+      "evaluator": "code/t7/eval.py",
+      "options": [
+        "--n-action-steps",
+        "50",
+        "--no-video",
+        "--resume-no-video",
+        "--t7-handle-retry",
+        "--retry-inward-m",
+        ".045",
+        "--vision-early-slip",
+        "--bowl-alignment",
+        "--bowl-depth-cap",
+        "--drawer-vision-profile",
+        "code/calibration/T7_drawer.json",
+        "--bowl-alignment-profile",
+        "code/calibration/T7_bowl.json"
+      ]
+    },
+    "T8": {
+      "evaluator": "code/t8/eval_retry.py",
+      "options": [
+        "--n-action-steps",
+        "15",
+        "--explicit-chunk-reference",
+        "--camera-xy-limit-m",
+        ".03",
+        "--camera-xy-calibration",
+        "code/calibration/T8.json",
+        "--no-video",
+        "--resume-no-video",
+        "--retry-bowl-slip"
+      ]
+    },
+    "T9": {
+      "evaluator": "code/archived/archived_eval.py",
+      "options": [
+        "--n-action-steps",
+        "15",
+        "--no-video"
+      ]
+    },
+    "T10": {
+      "evaluator": "evaluate_t10.py",
+      "options": [
+        "--calibration",
+        "code/calibration/T10.json",
+        "--limit-m",
+        ".03",
+        "--implementation-dir",
+        "code/t10",
+        "--n-action-steps",
+        "15"
+      ]
+    }
+  }
+}

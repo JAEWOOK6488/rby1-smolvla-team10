@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+eval*/
+!eval_smolvla.sh
+!evaluate_t10.py
+!evaluation_profiles.json
+runs/
+training_state/
