@@ -1,5 +1,27 @@
 # RB-Y1 SmolVLA 성공률 향상 연구 | 10조
 
+## Quick Start
+
+조교 평가에는 업로드된 최종 모델을 사용합니다. 재학습은 필요하지 않습니다. 12주차 실습 Python 환경을 활성화하고 아래 두 경로를 평가 PC에 맞게 지정합니다.
+
+```bash
+export RBY1_REPO="/실제/경로/lightwheel_rby1_transfer"
+export RBY1_TA_SEEDS="/실제/경로/조교_평가_시드"
+
+git lfs install
+git clone https://github.com/JAEWOOK6488/rby1-smolvla-team10.git
+cd rby1-smolvla-team10
+
+git lfs pull &&
+sha256sum -c weights_sha256.txt &&
+bash eval_smolvla.sh --task all --policy-path ./pretrained_model \
+  --output ./eval_ta --episodes 50 --seeds-dir "$RBY1_TA_SEEDS"
+```
+
+시드 폴더에는 `{"seeds": [...]}` 형식의 `T1.json`부터 `T10.json`까지 둡니다. 과업별 재계획 간격과 추론 보정은 자동으로 적용됩니다. [제출용 평가 명령어](evaluation-command.txt)
+
+## 연구 개요
+
 오라클 시범으로 학습한 SmolVLA에 파지 구간 손실 가중치(α12), 평균 기반 Noise16, 과업별 추론 보정을 적용했습니다. 동일 공개 시드 100000–100049에서 베이스라인 279/500회(55.8%), 최종 조합 434/500회(86.8%)였습니다. 최종 결과의 에피소드별 성공 여부(0 또는 100) 기준 표본 표준편차는 33.9%p입니다. [과업별 평가 결과](results/public_evaluation.json)에는 과업별 표본 표준편차가 포함되어 있습니다.
 
 ## 준비
